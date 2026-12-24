@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_description">El lago ahora mismo, con una frase sobre el día</string>
+    <string name="face_picture">El lago con tu tiempo</string>
+    <string name="looking_phone">Buscando tu teléfono</string>
+    <string name="welcome_place">¿Qué cielo miramos?</string>
+    <string name="welcome_live">Seguirme</string>
+    <string name="welcome_pick">Elegir</string>
+    <string name="welcome_open">Abre Tarn para empezar</string>
+    <string name="loading">Buscando tu tiempo</string>
+    <string name="no_forecast">Aún sin previsión</string>
+    <string name="places">Lugares</string>
+    <string name="here_now">Ubicación actual</string>
+    <string name="add_place">Añadir un lugar</string>
+    <string name="search_hint">Pueblo o ciudad</string>
+    <string name="search_none">No hay nada con ese nombre</string>
+    <string name="search_failed">Sin conexión</string>
+    <string name="searching">Buscando</string>
+    <string name="search_again">Buscar otro</string>
+    <string name="remove">Quitar %1$s</string>
+    <string name="refresh">Actualizar ahora</string>
+    <string name="home_is">Lugar predeterminado</string>
+    <string name="home_make">Usar %1$s como predeterminado</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_description">The lake right now, with a line about the day</string>
+    <string name="face_picture">The lake and your weather</string>
+    <string name="looking_phone">Looking for your phone</string>
+    <string name="welcome_place">Where shall we look at the sky?</string>
+    <string name="welcome_live">Follow me</string>
+    <string name="welcome_pick">Choose</string>
+    <string name="welcome_open">Open Tarn to begin</string>
+    <string name="loading">Finding your weather</string>
+    <string name="no_forecast">No forecast yet</string>
+    <string name="places">Places</string>
+    <string name="here_now">Current location</string>
+    <string name="add_place">Add a place</string>
+    <string name="search_hint">Town or city</string>
+    <string name="search_none">Nothing found</string>
+    <string name="search_failed">No connection</string>
+    <string name="searching">Searching</string>
+    <string name="search_again">Search again</string>
+    <string name="remove">Remove %1$s</string>
+    <string name="refresh">Update now</string>
+    <string name="home_is">Default place</string>
+    <string name="home_make">Make %1$s the default</string>
+</resources>

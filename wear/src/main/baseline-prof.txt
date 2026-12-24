@@ -1,0 +1,5 @@
+HSPLdev/asanchezbl/tarn/scene/**->**(**)**
+HSPLdev/asanchezbl/tarn/Hands**->**(**)**
+HSPLdev/asanchezbl/tarn/Lettering;->**(**)**
+HSPLdev/asanchezbl/tarn/watch/**->**(**)**
+Ldev/asanchezbl/tarn/scene/**;
