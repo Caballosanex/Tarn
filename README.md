@@ -32,7 +32,13 @@ Drag along the hours and the light, the weather and the colours follow. Below th
 
 ### Home screen widget
 
-Made for five columns by two rows, and it stretches from there. It moves along with the day, and a tap on the clock opens the alarms. Its edge against the wallpaper is a choice: a black outline, a dissolving edge or none. Hold the widget and tap the pencil, or use the menu in the app.
+Made for five columns by two rows, and it stretches from there. It moves along with the day, a tap on an hour shows that hour, and a tap on the clock opens the clock app.
+
+On Android 16 and later the picture moves too: the lake, the rain, the snow, the stars. Android plays it without waking the app, and it stands still while the phone saves battery.
+
+<p align="center"><img src="docs/media/widget-moving.webp" width="860" alt="The widget at noon, in the rain, at sunset and at night, with the lake and the weather moving"></p>
+
+Its edge against the wallpaper is a choice: a black outline, a dissolving edge or none. Hold the widget and tap the pencil, or use the menu in the app. The switch for the movement is there as well.
 
 <p align="center"><img src="docs/media/widget.webp" width="860" alt="The widget with a black outline and with a dissolving edge, on a light, a dark and a colourful wallpaper"></p>
 
@@ -54,7 +60,7 @@ The [latest release](https://github.com/Caballosanex/Tarn/releases/latest) has t
 
 | File | Goes on |
 | --- | --- |
-| `Tarn-phone-1.1.0.apk` | The phone |
+| `Tarn-phone-1.2.0.apk` | The phone |
 | `Tarn-watch-1.1.0.apk` | The watch |
 | `Tarn-face-1.1.apk` | The watch. Install the watch app too, or the face only has its built-in pictures |
 
@@ -65,7 +71,7 @@ You need `adb`, which is part of the [Android platform tools](https://developer.
 Open the APK on the phone, or with USB debugging on:
 
 ```sh
-adb install -r Tarn-phone-1.1.0.apk
+adb install -r Tarn-phone-1.2.0.apk
 ```
 
 ### Watch
@@ -144,6 +150,8 @@ The two walks at the top of this page are drawn by the tests as well, frame by f
 ./gradlew :mobile:testDebugUnitTest --tests '*ReelTest*' -Ptarn.reel=/tmp/phone
 ./gradlew :wear:testDebugUnitTest --tests '*ReelTest*' -Ptarn.reel=/tmp/watch
 ```
+
+And so is the moving widget, by Android's own player: `--tests '*FilmOnNextAndroidTest.reel' -Ptarn.reel=/tmp/widget`.
 
 ## Credits
 

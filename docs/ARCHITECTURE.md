@@ -83,6 +83,20 @@ On a low card the sky is squeezed into what is left of it, and the sun and the m
 
 How it ends against the wallpaper is a choice (`Edge`, cut out by `Rim`): a black outline two art pixels wide, an edge that dissolves in the same 8x8 pattern the shades are made of, or nothing but the launcher's round corners. The first two step along the grid of the picture, so the widget brings a tiny corner radius of its own to keep the launcher from cutting across them. `EdgeActivity` shows all three on the wallpaper itself. Launchers open it from the pencil on a held widget, and the app has it in its menu.
 
+### The film
+
+An app cannot draw on the home screen, it can only hand things to the launcher. On Android 16 and later `Film` hands over a whole film: the scene painted 40 times, eight pictures for each of five seconds, with `loop` so that the end meets the beginning. Android's Remote Compose player shows them inside the launcher, without waking the app. The document has the still art, one sheet with only the pixels that move, the lettering as separate pictures at full resolution, and a few sums that turn the second of the hour into a place on the sheet. That is between 60 and 490 KB.
+
+* Newer builds of Android 17 refuse a document inside ordinary views, so the document is the whole widget. The clock is put together from pictures of the digits, chosen by sums on the minutes since midnight, and every place to tap is a click area whose id leads to a `PendingIntent`. The areas may not overlap, because the player keeps them in no order.
+* A widget has a version for every size the launcher asks for. Android does not let documents and ordinary views mix in there either, so it is all of one kind or all of the other.
+* `Document` writes the format itself, in the version that Android 16 reads. A test compares it byte for byte with Google's library, which is still an alpha and only used for that.
+* After a tap the same document goes ahead with a picture that stands still, because the film takes a moment to make.
+* If the film is refused anywhere on its way, the widget goes back to ordinary views (`TarnWidget.still`), and the widget settings say what Android had against it.
+* Android 17 shows nothing with more than 20 MB of pictures, so a very large widget gets a shorter round.
+* The player looks which picture is due at most 20 times a second. Android 16 has no such limit in its format. It stops when the home screen is out of sight.
+* There is no film while the phone saves battery or animations are turned off, checked at every update, nor with the switch in the widget settings turned off.
+* `FilmTest` plays it in the players of Android 16 and 17, inside the view launchers use, and compares the picture with the renderer and the clock with Android's own.
+
 ## The watch widget
 
 A Pixel Watch shows full screen tiles and lists them as widgets, so `LakeTile` is all there is. The partial height cards of Glance for Wear are only shown on watches that support them, and a second service in the same group can keep the tile off the list.
@@ -106,7 +120,7 @@ To change where a slot gets its number from by default, also give the slot a new
 
 ## Limits
 
-Android sends widgets taps, not drags. Their clock is a `TextClock`, which the system updates every minute, and launchers do not load an app's own fonts in it.
+Android sends widgets taps, not drags. The clock on a still widget is a `TextClock`, which the system updates every minute, and launchers do not load an app's own fonts in it.
 
 The scene was painted for a day with sunrise at 6:15 and sunset at 20:02. `SunClock` stretches the real day onto that one, so a short winter afternoon still passes through gold, sunset and dusk.
 
