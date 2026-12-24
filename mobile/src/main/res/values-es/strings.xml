@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Tarn</string>
+    <string name="widget_description">El lago a esta hora, con una línea de horas que puedes tocar</string>
+    <string name="open_app">Abrir Tarn</string>
+    <string name="alarm_at">Alarma a las %1$s</string>
+    <string name="add_widget">Añadir a la pantalla de inicio</string>
+
+    <string name="refresh">Actualizado a las %1$s, de %2$s</string>
+    <string name="nano_on">Resúmenes con Gemini Nano: sí</string>
+    <string name="nano_off">Resúmenes con Gemini Nano: no</string>
+    <string name="nano_get">Descargar Gemini Nano para los resúmenes</string>
+    <string name="nano_getting">Descargando Gemini Nano</string>
+    <string name="day_description">%1$s, %2$s, máxima %3$d grados, mínima %4$d grados</string>
+    <string name="attribution">Tiempo: Open-Meteo.com y MET Norway, CC BY 4.0. Lugares: © colaboradores de OpenStreetMap.</string>
+
+    <string name="choose_place">Toca para elegir un lugar</string>
+    <string name="change_place">%1$s. Cambiar de lugar</string>
+    <string name="loading_place">Mirando el cielo de %1$s</string>
+    <string name="loading_here">Averiguando dónde estás</string>
+    <string name="no_location">Aún no hay posición. Comprueba que la ubicación esté activada o elige un lugar por su nombre.</string>
+    <string name="no_network">No se ha podido cargar la previsión. Comprueba la conexión y tira hacia abajo para probar otra vez.</string>
+    <string name="retry">Probar otra vez</string>
+    <string name="refreshing">Actualizando</string>
+
+    <string name="places">Lugares</string>
+    <string name="back">Volver</string>
+    <string name="search_hint">Busca un pueblo o una ciudad</string>
+    <string name="search_none">No hay nada con ese nombre</string>
+    <string name="search_failed">Para buscar hace falta conexión</string>
+    <string name="here_now">Ubicación actual</string>
+    <string name="here_ask">Seguir a este teléfono</string>
+    <string name="home_is">Lugar predeterminado</string>
+    <string name="home_make">Usar %1$s como predeterminado</string>
+    <string name="remove">Quitar %1$s</string>
+    <string name="edit">Editar</string>
+    <string name="done">Listo</string>
+    <string name="places_note">La estrella marca el lugar predeterminado. Lo usan el widget, el reloj y las actualizaciones en segundo plano. Tu reloj tiene la misma lista.</string>
+
+    <string name="welcome_place">¿Qué cielo miramos?</string>
+    <string name="welcome_place_text">Tarn puede ir contigo o quedarse en el lugar que elijas. Luego podrás añadir más.</string>
+    <string name="welcome_live">Seguir mi ubicación</string>
+    <string name="welcome_pick">Elegir un lugar</string>
+    <string name="welcome_keep">Seguir con %1$s</string>
+    <string name="welcome_denied">Sin permiso no puedo seguirte. Elige un lugar por su nombre o permite la ubicación en los ajustes de la app.</string>
+    <string name="welcome_always">¿Al día también con la app cerrada?</string>
+    <string name="welcome_always_text">Cada hora si tienes el widget en la pantalla de inicio, cada tres si no. Aprovecha los momentos en que el teléfono ya está despierto, así que apenas gasta batería.</string>
+    <string name="welcome_yes">Sí, tenla al día</string>
+    <string name="welcome_no">Solo cuando la abra</string>
+    <string name="welcome_follow">También cuando viajes</string>
+    <string name="welcome_follow_text">Para saber dónde estás con Tarn cerrada, Android te pedirá que elijas «%1$s» en la pantalla siguiente. Si no, Tarn seguirá con el último sitio donde la abriste.</string>
+    <string name="always_label">Permitir todo el tiempo</string>
+    <string name="welcome_continue">Continuar</string>
+    <string name="welcome_later">Ahora no</string>
+    <string name="welcome_widget">El lago, en tu pantalla de inicio</string>
+    <string name="welcome_widget_text">Con la hora, tu próxima alarma y las horas del día.</string>
+    <string name="welcome_widget_add">Añadir el widget</string>
+    <string name="welcome_finish">Ir al lago</string>
+    <string name="welcome_step">Paso %1$d de %2$d</string>
+
+    <string name="background_on">Actualizar en segundo plano: sí</string>
+    <string name="background_last">Actualizar en segundo plano: sí, última vez a las %1$s</string>
+    <string name="background_off">Actualizar en segundo plano: no</string>
+    <string name="follow_closed">Seguirme con la app cerrada</string>
+    <string name="restricted">El teléfono está frenando las actualizaciones de Tarn en segundo plano. En la batería de la app, elige «Optimizada» o «Sin restricciones».</string>
+    <string name="restricted_open">Abrir los ajustes de Tarn</string>
+    <string name="widget_edge">Borde del widget</string>
+    <string name="edge_line">Borde negro</string>
+    <string name="edge_fade">Difuminado</string>
+    <string name="edge_plain">Sin borde</string>
+</resources>

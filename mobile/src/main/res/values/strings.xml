@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Tarn</string>
+    <string name="widget_description">The lake at this hour, with a timeline you can tap</string>
+    <string name="open_app">Open Tarn</string>
+    <string name="alarm_at">Alarm at %1$s</string>
+    <string name="add_widget">Add to home screen</string>
+
+    <string name="refresh">Updated %1$s, from %2$s</string>
+    <string name="nano_on">Summaries by Gemini Nano: on</string>
+    <string name="nano_off">Summaries by Gemini Nano: off</string>
+    <string name="nano_get">Get Gemini Nano for the summaries</string>
+    <string name="nano_getting">Getting Gemini Nano</string>
+    <string name="day_description">%1$s, %2$s, high %3$d degrees, low %4$d degrees</string>
+    <string name="attribution">Weather: Open-Meteo.com and MET Norway, CC BY 4.0. Places: © OpenStreetMap contributors.</string>
+
+    <string name="choose_place">Tap to choose a place</string>
+    <string name="change_place">%1$s. Change place</string>
+    <string name="loading_place">Looking at the sky over %1$s</string>
+    <string name="loading_here">Finding out where you are</string>
+    <string name="no_location">No position yet. Check that location is on, or choose a place by name.</string>
+    <string name="no_network">The forecast did not load. Check the connection, then pull down to try again.</string>
+    <string name="retry">Try again</string>
+    <string name="refreshing">Updating</string>
+
+    <string name="places">Places</string>
+    <string name="back">Back</string>
+    <string name="search_hint">Search for a town or city</string>
+    <string name="search_none">Nothing found with that name</string>
+    <string name="search_failed">The search needs a connection</string>
+    <string name="here_now">Current location</string>
+    <string name="here_ask">Follow this phone</string>
+    <string name="home_is">Default place</string>
+    <string name="home_make">Make %1$s the default</string>
+    <string name="remove">Remove %1$s</string>
+    <string name="edit">Edit</string>
+    <string name="done">Done</string>
+    <string name="places_note">The star marks the default place. The widget, the watch and the background updates use it. Your watch has the same list.</string>
+
+    <string name="welcome_place">Where shall we look at the sky?</string>
+    <string name="welcome_place_text">Tarn can go where you go, or stay with a place you choose. You can add more later.</string>
+    <string name="welcome_live">Follow my location</string>
+    <string name="welcome_pick">Choose a place</string>
+    <string name="welcome_keep">Carry on with %1$s</string>
+    <string name="welcome_denied">Without permission I cannot follow you. Choose a place by name, or allow location in the app settings.</string>
+    <string name="welcome_always">Up to date while it is closed?</string>
+    <string name="welcome_always_text">Once an hour with the widget on your home screen, every three hours without it. It waits for the moments the phone is awake anyway, so it hardly uses battery.</string>
+    <string name="welcome_yes">Yes, keep it up to date</string>
+    <string name="welcome_no">Only when I open it</string>
+    <string name="welcome_follow">Also when you travel</string>
+    <string name="welcome_follow_text">To know where you are while Tarn is closed, Android asks you to pick “%1$s” on the next screen. Without it, Tarn keeps using the last place where you opened it.</string>
+    <string name="always_label">Allow all the time</string>
+    <string name="welcome_continue">Continue</string>
+    <string name="welcome_later">Not now</string>
+    <string name="welcome_widget">The lake on your home screen</string>
+    <string name="welcome_widget_text">With the time, your next alarm and the hours of the day.</string>
+    <string name="welcome_widget_add">Add the widget</string>
+    <string name="welcome_finish">Go to the lake</string>
+    <string name="welcome_step">Step %1$d of %2$d</string>
+
+    <string name="background_on">Updates in the background: on</string>
+    <string name="background_last">Updates in the background: on, last at %1$s</string>
+    <string name="background_off">Updates in the background: off</string>
+    <string name="follow_closed">Follow me while the app is closed</string>
+    <string name="restricted">The phone is holding back Tarn\'s background updates. In the battery settings of the app, choose “Optimised” or “Unrestricted”.</string>
+    <string name="restricted_open">Open the settings for Tarn</string>
+    <string name="widget_edge">Widget outline</string>
+    <string name="edge_line">Black outline</string>
+    <string name="edge_fade">Dissolved</string>
+    <string name="edge_plain">No outline</string>
+</resources>

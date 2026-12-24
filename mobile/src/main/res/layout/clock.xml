@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sizes, colours and positions are set in ClockViews. Android does not load an app's own fonts here, so this uses the system sans. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/clock_row"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/clock"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
+
+        <TextClock
+            android:id="@+id/clock_shadow"
+            style="@style/Clock"
+            android:importantForAccessibility="no" />
+
+        <TextClock
+            android:id="@+id/clock_time"
+            style="@style/Clock" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/alarm"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/alarm_bell"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:scaleType="center" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/alarm_shadow"
+                style="@style/Alarm"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/alarm_time"
+                style="@style/Alarm"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
