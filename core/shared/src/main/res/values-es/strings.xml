@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tarn</string>
+    <string name="noon">12 pm</string>
+    <string name="sky_sunrise">Amanecer %1$s</string>
+    <string name="sky_sunset">Atardecer %1$s</string>
+    <string name="sky_sunny">Soleado</string>
+    <string name="sky_clear_night">Noche despejada</string>
+    <string name="sky_bright_spells">Claros</string>
+    <string name="sky_night_clouds">Nubes y claros</string>
+    <string name="sky_clouding">Se está nublando</string>
+    <string name="sky_overcast">Cubierto</string>
+    <string name="sky_clearing">Despejando</string>
+    <string name="sky_mist">Bruma matinal</string>
+    <string name="sky_fog">Niebla</string>
+    <string name="sky_drizzle">Llovizna</string>
+    <string name="sky_rain">Lluvia</string>
+    <string name="sky_heavy_rain">Lluvia intensa</string>
+    <string name="sky_snow">Nieve</string>
+    <string name="sky_thunder">Tormenta</string>
+    <string name="waiting">Esperando datos nuevos</string>
+    <string name="here">Aquí</string>
+    <string name="hour_description">%1$s, %2$s, %3$d grados</string>
+
+    <string name="today">Hoy</string>
+    <string name="tomorrow">Mañana</string>
+    <string name="on_day">%1$s, %2$s</string>
+
+    <string name="uv">Índice UV</string>
+    <string name="uv_low">Bajo</string>
+    <string name="uv_moderate">Moderado</string>
+    <string name="uv_high">Alto</string>
+    <string name="uv_very_high">Muy alto</string>
+    <string name="uv_extreme">Extremo</string>
+    <string name="highest_at">Máximo a las %1$s</string>
+    <string name="low_all_day">Bajo todo el día</string>
+    <string name="cloud">Nubes</string>
+    <string name="cloud_average">%1$d%% de media</string>
+    <string name="moon">Luna</string>
+    <string name="moon_new">Luna nueva</string>
+    <string name="moon_waxing_crescent">Luna creciente</string>
+    <string name="moon_first_quarter">Cuarto creciente</string>
+    <string name="moon_waxing_gibbous">Gibosa creciente</string>
+    <string name="moon_full">Luna llena</string>
+    <string name="moon_waning_gibbous">Gibosa menguante</string>
+    <string name="moon_last_quarter">Cuarto menguante</string>
+    <string name="moon_waning_crescent">Luna menguante</string>
+    <plurals name="full_in">
+        <item quantity="one">Llena mañana</item>
+        <item quantity="many">Llena en %1$d días</item>
+        <item quantity="other">Llena en %1$d días</item>
+    </plurals>
+
+    <string name="feels">Sensación</string>
+    <string name="high_low">Máx. %1$d°, mín. %2$d°</string>
+    <string name="feels_colder">Más frío por el viento</string>
+    <string name="feels_warmer">Más calor por la humedad</string>
+    <string name="feels_same">Casi los %1$d° reales</string>
+
+    <string name="humidity">Humedad</string>
+    <string name="humidity_dry">Aire seco</string>
+    <string name="humidity_fair">Agradable</string>
+    <string name="humidity_humid">Húmedo</string>
+    <string name="humidity_damp">Muy húmedo</string>
+    <string name="dew_point">Punto de rocío %1$d°</string>
+
+    <string name="wind">Viento</string>
+    <string name="gusts">Rachas de %1$d</string>
+    <string-array name="wind_from">
+        <item>Del norte</item>
+        <item>Del nordeste</item>
+        <item>Del este</item>
+        <item>Del sudeste</item>
+        <item>Del sur</item>
+        <item>Del sudoeste</item>
+        <item>Del oeste</item>
+        <item>Del noroeste</item>
+    </string-array>
+
+    <string name="sunrise">Amanecer</string>
+    <string name="sunset">Atardecer</string>
+    <string name="in_time">En %1$d h %2$d min</string>
+    <string name="in_minutes">En %1$d min</string>
+    <string name="daylight">%1$d h %2$d min de luz</string>
+
+    <string name="rain">Lluvia</string>
+    <string name="snow">Nieve</string>
+    <string name="amount_today">%1$s mm hoy</string>
+    <string name="amount_day">%1$s mm en total</string>
+    <string name="next_at">Vuelve a las %1$s</string>
+    <string name="stops_at">Para a las %1$s</string>
+    <string name="dry_rest">Seco a partir de ahora</string>
+    <string name="dry_day">Seco todo el día</string>
+
+    <string name="week">Semana</string>
+
+    <string name="brief_until">%1$s hasta las %2$s.</string>
+    <string name="brief_rest">%1$s el resto del día.</string>
+    <string name="brief_from">%1$s desde las %2$s.</string>
+    <string name="brief_from_to">%1$s de %2$s a %3$s.</string>
+    <string name="brief_clear">Cielo despejado.</string>
+    <string name="brief_mixed">Sol y nubes, sin lluvia.</string>
+    <string name="brief_cloudy">Nublado, sin lluvia.</string>
+    <string name="brief_fog">Niebla, sin lluvia.</string>
+    <string name="brief_high">Máxima de %1$d°.</string>
+    <string name="brief_night">Bajará a %1$d° esta noche.</string>
+    <string name="brief_gusts">Rachas de %1$d km/h.</string>
+</resources>
