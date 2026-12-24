@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="face_name" translatable="false">Tarn</string>
+    <string name="slot_lake">Landscape</string>
+    <string name="slot_1">Left</string>
+    <string name="slot_2">Lower left</string>
+    <string name="slot_3">Lower right</string>
+    <string name="slot_4">Right</string>
+</resources>

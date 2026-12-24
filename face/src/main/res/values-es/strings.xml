@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slot_lake">Paisaje</string>
+    <string name="slot_1">Izquierda</string>
+    <string name="slot_2">Abajo a la izquierda</string>
+    <string name="slot_3">Abajo a la derecha</string>
+    <string name="slot_4">Derecha</string>
+</resources>

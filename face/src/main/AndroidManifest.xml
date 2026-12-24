@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <application
+        android:allowBackup="false"
+        android:hasCode="false"
+        android:icon="@drawable/preview"
+        android:label="@string/face_name"
+        tools:ignore="DataExtractionRules">
+
+        <!-- Shows the painted lake on its own too. With the Tarn app it also has the weather. -->
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <property
+            android:name="com.google.wear.watchface.format.version"
+            android:value="4" />
+    </application>
+</manifest>
