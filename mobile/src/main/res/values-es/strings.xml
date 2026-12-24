@@ -3,6 +3,7 @@
     <string name="widget_name">Tarn</string>
     <string name="widget_description">El lago a esta hora, con una línea de horas que puedes tocar</string>
     <string name="open_app">Abrir Tarn</string>
+    <string name="clock">Reloj</string>
     <string name="alarm_at">Alarma a las %1$s</string>
     <string name="add_widget">Añadir a la pantalla de inicio</string>
 
@@ -64,7 +65,10 @@
     <string name="follow_closed">Seguirme con la app cerrada</string>
     <string name="restricted">El teléfono está frenando las actualizaciones de Tarn en segundo plano. En la batería de la app, elige «Optimizada» o «Sin restricciones».</string>
     <string name="restricted_open">Abrir los ajustes de Tarn</string>
-    <string name="widget_edge">Borde del widget</string>
+    <string name="widget_edge">Ajustes del widget</string>
+    <string name="moving_on">Imagen en movimiento: sí</string>
+    <string name="moving_off">Imagen en movimiento: no</string>
+    <string name="moving_refused">Este teléfono no ha aceptado la imagen en movimiento: %1$s</string>
     <string name="edge_line">Borde negro</string>
     <string name="edge_fade">Difuminado</string>
     <string name="edge_plain">Sin borde</string>

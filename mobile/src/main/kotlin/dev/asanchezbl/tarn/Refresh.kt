@@ -10,7 +10,6 @@ import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.PowerManager
 import android.provider.Settings
-import androidx.glance.appwidget.updateAll
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -29,7 +28,7 @@ object Refresh {
     suspend fun now(context: Context, id: String, quietly: Boolean = false): Keeper.Result {
         val result = Keeper.refresh(context, id, quietly)
         val shown = Store.of(context).shown.value
-        if (id == shown.home) TarnWidget().updateAll(context)
+        if (id == shown.home) TarnWidget.updateAll(context)
         if (result == Keeper.Result.Done && id == shown.home) shown.forecasts[id]?.let { Link.share(context, it, soon = !quietly) }
         return result
     }
@@ -38,7 +37,7 @@ object Refresh {
     suspend fun placesChanged(context: Context) {
         Link.publish(context)
         val shown = Store.of(context).shown.value
-        TarnWidget().updateAll(context)
+        TarnWidget.updateAll(context)
         shown.forecasts[shown.home]?.let { Link.share(context, it, soon = true) }
     }
 }
@@ -98,7 +97,7 @@ class HourlyWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             if (Refresh.now(context, home, quietly = true) == Keeper.Result.Done) store.quietAt = System.currentTimeMillis()
         } else {
             // Redraw even without fresh data: the hour has changed.
-            TarnWidget().updateAll(context)
+            TarnWidget.updateAll(context)
         }
         return Result.success()
     }

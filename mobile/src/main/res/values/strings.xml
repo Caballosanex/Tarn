@@ -3,6 +3,7 @@
     <string name="widget_name">Tarn</string>
     <string name="widget_description">The lake at this hour, with a timeline you can tap</string>
     <string name="open_app">Open Tarn</string>
+    <string name="clock">Clock</string>
     <string name="alarm_at">Alarm at %1$s</string>
     <string name="add_widget">Add to home screen</string>
 
@@ -64,7 +65,10 @@
     <string name="follow_closed">Follow me while the app is closed</string>
     <string name="restricted">The phone is holding back Tarn\'s background updates. In the battery settings of the app, choose “Optimised” or “Unrestricted”.</string>
     <string name="restricted_open">Open the settings for Tarn</string>
-    <string name="widget_edge">Widget outline</string>
+    <string name="widget_edge">Widget settings</string>
+    <string name="moving_on">Moving picture: on</string>
+    <string name="moving_off">Moving picture: off</string>
+    <string name="moving_refused">This phone did not accept the moving picture: %1$s</string>
     <string name="edge_line">Black outline</string>
     <string name="edge_fade">Dissolved</string>
     <string name="edge_plain">No outline</string>

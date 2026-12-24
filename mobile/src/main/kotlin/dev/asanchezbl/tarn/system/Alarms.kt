@@ -5,16 +5,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.text.format.DateFormat
-import androidx.glance.appwidget.updateAll
 import dev.asanchezbl.tarn.widget.TarnWidget
+import dev.asanchezbl.tarn.widget.work
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 object Alarms {
     /** The next alarm the system knows about, such as "7:00", or "Mon 7:00" when it is more than a day away. Null when there is none. */
@@ -36,14 +33,7 @@ object Alarms {
 class SystemChanges : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in ACTIONS) return
-        val pending = goAsync()
-        CoroutineScope(Dispatchers.Default).launch {
-            try {
-                TarnWidget().updateAll(context)
-            } finally {
-                pending.finish()
-            }
-        }
+        work { TarnWidget.updateAll(context) }
     }
 
     private companion object {

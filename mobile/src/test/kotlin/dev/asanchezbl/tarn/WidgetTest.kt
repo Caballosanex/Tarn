@@ -15,15 +15,12 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.os.Looper
 import android.provider.AlarmClock
+import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextClock
 import android.widget.TextView
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
-import androidx.glance.appwidget.ExperimentalGlanceRemoteViewsApi
-import androidx.glance.appwidget.compose
 import androidx.test.core.app.ApplicationProvider
 import dev.asanchezbl.tarn.forecast.Atlas
 import dev.asanchezbl.tarn.forecast.Found
@@ -35,13 +32,14 @@ import dev.asanchezbl.tarn.scene.SceneDay
 import dev.asanchezbl.tarn.scene.Sky
 import dev.asanchezbl.tarn.system.Alarms
 import dev.asanchezbl.tarn.widget.ClockViews
+import dev.asanchezbl.tarn.widget.Moment
+import dev.asanchezbl.tarn.widget.Take
 import dev.asanchezbl.tarn.widget.TarnWidget
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -68,10 +66,10 @@ class WidgetTest {
         File(out, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @OptIn(ExperimentalGlanceRemoteViewsApi::class)
-    private suspend fun render(size: DpSize): View = place(TarnWidget().compose(context, size = size), size)
+    private fun render(size: SizeF): View =
+        place(TarnWidget.still(context, Take.of(context, Moment.of(context, Store.of(context).shown.value, null), size, Store.of(context).edge.value), 7), size)
 
-    private fun place(views: android.widget.RemoteViews, size: DpSize): View {
+    private fun place(views: android.widget.RemoteViews, size: SizeF): View {
         // a clock only ticks inside a window
         val screen = Robolectric.buildActivity(Activity::class.java).setup().get()
         val host = FrameLayout(screen)
@@ -79,8 +77,8 @@ class WidgetTest {
         screen.setContentView(host)
         shadowOf(Looper.getMainLooper()).idle()
         val d = context.resources.displayMetrics.density
-        val w = (size.width.value * d).toInt()
-        val h = (size.height.value * d).toInt()
+        val w = (size.width * d).toInt()
+        val h = (size.height * d).toInt()
         host.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
         host.layout(0, 0, w, h)
         return host
@@ -130,34 +128,34 @@ class WidgetTest {
         Store.of(context).save(Snapshot(place, 41.45, 2.21, days))
     }
 
-    @Test fun widgetHasOneTouchColumnPerHour() = runTest {
+    @Test fun widgetHasOneTouchColumnPerHour() {
         forecast("Barcelona")
-        val v = render(DpSize(384.dp, 372.dp))
+        val v = render(SizeF(384f, 372f))
         save(shot(v), "widget-preview")
         val columns = clickables(v).filter { it.width in 28..60 && it.height > 150 }
         assertEquals(24, columns.size)
     }
 
     /** The picture the launcher shows before the widget is placed: noon in a zone where it is noon right now. */
-    @Test fun previewAtNoon() = runTest {
+    @Test fun previewAtNoon() {
         val there = ZoneOffset.ofHours(12 - ZonedDateTime.now(ZoneOffset.UTC).hour)
         val days = Sample.week(LocalDate.now(there)).map { it.copy(zone = there.id, source = "test", fetchedAt = System.nanoTime()) }
         Store.of(context).change { a, now -> a.prefer(Atlas.LIVE, now) }
         Store.of(context).save(Snapshot("Barcelona", 41.45, 2.21, days))
-        save(shot(render(DpSize(392.dp, 206.dp))), "preview-phone")
+        save(shot(render(SizeF(392f, 206f))), "preview-phone")
         RuntimeEnvironment.setQualifiers("+es")
-        val v = render(DpSize(392.dp, 206.dp))
+        val v = render(SizeF(392f, 206f))
         for (id in listOf(R.id.clock_shadow, R.id.clock_time)) v.findViewById<TextView>(id).text = "12:00"
         v.measure(View.MeasureSpec.makeMeasureSpec(v.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(v.height, View.MeasureSpec.EXACTLY))
         v.layout(0, 0, v.width, v.height)
         save(shot(v), "preview-phone-es")
     }
 
-    @Test fun theClockTicksAndOpensTheClockApp() = runTest {
+    @Test fun theClockTicksAndOpensTheClockApp() {
         installClock()
         forecast()
         setAlarm(ZonedDateTime.now(zone).plusHours(9))
-        val v = render(DpSize(316.dp, 400.dp))
+        val v = render(SizeF(316f, 400f))
         save(shot(v), "clock-strip")
         val clock = v.findViewById<TextClock>(R.id.clock_time)
         assertNotNull(clock)
@@ -179,22 +177,22 @@ class WidgetTest {
         assertTrue(v.findViewById<View>(R.id.clock).run { width >= 144 && height >= 144 })
     }
 
-    @Test fun clockFitsEverySizeAndTemperature() = runTest {
+    @Test fun clockFitsEverySizeAndTemperature() {
         installClock()
         setAlarm(ZonedDateTime.now(zone).plusHours(9))
-        for ((name, size) in listOf("short" to DpSize(384.dp, 350.dp), "middle" to DpSize(384.dp, 408.dp), "tall" to DpSize(384.dp, 470.dp), "small" to DpSize(300.dp, 250.dp))) {
+        for ((name, size) in listOf("short" to SizeF(384f, 350f), "middle" to SizeF(384f, 408f), "tall" to SizeF(384f, 470f), "small" to SizeF(300f, 250f))) {
             forecast()
             save(shot(render(size)), "clock-$name")
         }
         forecast("San Sebastián de los Reyes", List(24) { HourForecast(-12f + it * 0.01f, Sky.Snow, 1f, 0f) })
-        val v = render(DpSize(384.dp, 350.dp))
+        val v = render(SizeF(384f, 350f))
         save(shot(v), "clock-cold")
         assertTrue(v.findViewById<View>(R.id.clock_row).right < v.width)
     }
 
     @Test fun clocksAtEveryLight() {
         val words = Words(context)
-        val size = DpSize(384.dp, 408.dp)
+        val size = SizeF(384f, 408f)
         for ((w, h) in listOf(1152 to 1224, 1152 to 1050)) for (hour in listOf(7, 9, 12, 15, 19, 22)) {
             val p = CardPainter(context, w, h, CardPainter.WITH_CLOCK)
             val c = Caption("Barcelona", words.sky(SceneDay.Reference, hour), words.hour(hour), List(4) { words.hour(it * 6) })
@@ -210,9 +208,9 @@ class WidgetTest {
 
     /** The size it is meant for, five columns by two rows, in everything that can happen to it. */
     @Test @Config(sdk = [36], application = Application::class, qualifiers = "es-w427dp-h952dp-xxhdpi")
-    fun fiveByTwo() = runTest {
+    fun fiveByTwo() {
         installClock()
-        val size = DpSize(392.dp, 206.dp)
+        val size = SizeF(392f, 206f)
         save(shot(render(size)), "five-empty")
         setAlarm(ZonedDateTime.now(zone).plusDays(3))
         forecast("Santa Perpètua de Mogoda")
@@ -225,8 +223,8 @@ class WidgetTest {
         save(shot(cold), "five-cold")
         assertTrue(cold.findViewById<View>(R.id.clock_row).right < cold.width - 180 * 3)
         // the four column size, and the smallest height the system may give two rows
-        save(shot(render(DpSize(310.dp, 206.dp))), "four-cold")
-        save(shot(render(DpSize(392.dp, 150.dp))), "five-flat")
+        save(shot(render(SizeF(310f, 206f))), "four-cold")
+        save(shot(render(SizeF(392f, 150f))), "five-flat")
     }
 
     /** Two rows high and three to five columns wide, on several grids. */
@@ -240,7 +238,7 @@ class WidgetTest {
             val b = Bitmap.createBitmap(w * 3, h * 3, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(b)
             p.draw(s, c, canvas, spot)
-            place(ClockViews.build(context, p, spot, s.palette, "7:00".takeIf { hour % 2 == 1 }), DpSize(w.dp, h.dp)).draw(canvas)
+            place(ClockViews.build(context, p, spot, s.palette, "7:00".takeIf { hour % 2 == 1 }), SizeF(w.toFloat(), h.toFloat())).draw(canvas)
             save(b, "low-$w-$h-$hour")
         }
     }
@@ -258,7 +256,7 @@ class WidgetTest {
             assertEquals("the corner is clear", if (edge == Edge.Plain) 255 else 0, b.getPixel(3, 3) ushr 24)
             if (edge == Edge.Line) assertEquals("black all around", Color.BLACK, b.getPixel(b.width / 2, 5))
             assertEquals("the lake is not", 255, b.getPixel(b.width / 2, b.height - 90) ushr 24)
-            place(ClockViews.build(context, p, spot, s.palette, null), DpSize(w.dp, h.dp)).draw(Canvas(b))
+            place(ClockViews.build(context, p, spot, s.palette, null), SizeF(w.toFloat(), h.toFloat())).draw(Canvas(b))
             save(b, "edge-${edge.name.lowercase()}-$h-$hour")
         }
     }
@@ -287,22 +285,22 @@ class WidgetTest {
     }
 
     @Test @Config(sdk = [36], application = Application::class, qualifiers = "es-w427dp-h952dp-xxhdpi")
-    fun spanishFits() = runTest {
+    fun spanishFits() {
         installClock()
         forecast("San Sebastián de los Reyes")
         setAlarm(ZonedDateTime.now(zone).plusDays(3))
-        save(shot(render(DpSize(384.dp, 350.dp))), "clock-es")
+        save(shot(render(SizeF(384f, 350f))), "clock-es")
     }
 
-    @Test fun theWidgetFollowsTheDefaultPlace() = runTest {
+    @Test fun theWidgetFollowsTheDefaultPlace() {
         // nothing chosen yet: an invitation, and no numbers
-        save(shot(render(DpSize(384.dp, 372.dp))), "widget-empty")
+        save(shot(render(SizeF(384f, 372f))), "widget-empty")
         forecast("Barcelona")
         val store = Store.of(context)
         val reus = Found("Reus", "Tarragona, España", 41.156, 1.107, "Europe/Madrid")
         store.change { a, now -> a.plus(reus, now).prefer(reus.id, now + 1) }
         // chosen, but its forecast is still on the way
-        save(shot(render(DpSize(384.dp, 372.dp))), "widget-waiting")
+        save(shot(render(SizeF(384f, 372f))), "widget-waiting")
         assertEquals("Reus", store.shown.value.place(store.shown.value.home).name)
         store.save(store.shown.value.forecasts.getValue(Atlas.LIVE).copy(place = "Reus", id = reus.id))
         store.change { a, now -> a.minus(reus.id, now + 2) }

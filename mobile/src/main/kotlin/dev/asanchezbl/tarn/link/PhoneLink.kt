@@ -1,6 +1,5 @@
 package dev.asanchezbl.tarn.link
 
-import androidx.glance.appwidget.updateAll
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.MessageEvent
@@ -27,7 +26,7 @@ class PhoneLink : WearableListenerService() {
                 Link.publish(applicationContext)
                 val now = store.shown.value.home
                 if (now != null && now != home && Keeper.age(applicationContext, now) > 50 * 60_000) Refresh.now(applicationContext, now)
-                else TarnWidget().updateAll(applicationContext)
+                else TarnWidget.updateAll(applicationContext)
             }
         }
     }
@@ -42,14 +41,14 @@ class PhoneLink : WearableListenerService() {
                 var news = Link.collect(applicationContext)
                 var tries = 0
                 while (id.isNotEmpty() && id != Atlas.LIVE && store.shown.value.atlas.find(id) == null && tries++ < 4) { delay(700); news = Link.collect(applicationContext) || news }
-                if (news) TarnWidget().updateAll(applicationContext)
+                if (news) TarnWidget.updateAll(applicationContext)
                 Link.publish(applicationContext)
                 if (id.isEmpty()) return@withTimeoutOrNull
                 // What we have goes out first, then something newer if it is worth fetching.
                 store.shown.value.forecasts[id]?.let { Link.share(applicationContext, it, soon = true) }
                 if (Keeper.age(applicationContext, id) > 20 * 60_000 && Keeper.refresh(applicationContext, id, quietly = true) == Keeper.Result.Done) {
                     store.shown.value.forecasts[id]?.let { Link.share(applicationContext, it, soon = true) }
-                    TarnWidget().updateAll(applicationContext)
+                    TarnWidget.updateAll(applicationContext)
                 }
             }
         }

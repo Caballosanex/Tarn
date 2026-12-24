@@ -73,6 +73,11 @@
                 android:resource="@xml/tarn_widget" />
         </receiver>
 
+        <!-- An hour tapped on the widget. -->
+        <receiver
+            android:name=".widget.PickHour"
+            android:exported="false" />
+
         <receiver
             android:name=".system.SystemChanges"
             android:exported="false">

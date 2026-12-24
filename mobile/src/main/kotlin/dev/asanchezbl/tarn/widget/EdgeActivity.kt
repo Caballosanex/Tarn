@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
@@ -46,19 +47,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.os.BundleCompat
-import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.lifecycleScope
 import dev.asanchezbl.tarn.CardPainter
 import dev.asanchezbl.tarn.R
 import dev.asanchezbl.tarn.Store
 import dev.asanchezbl.tarn.scene.Edge
+import dev.asanchezbl.tarn.scene.Palette
 import dev.asanchezbl.tarn.ui.PixelCorners
 import dev.asanchezbl.tarn.ui.Sans
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 /**
- * How the widget ends against the wallpaper, tried on the wallpaper itself. The launcher opens this when the widget is
+ * Whether the widget moves, and how it ends against the wallpaper, tried on the wallpaper itself. The launcher opens this when the widget is
  * held and edited, and the app from its menu.
  */
 class EdgeActivity : ComponentActivity() {
@@ -70,9 +71,12 @@ class EdgeActivity : ComponentActivity() {
         if (id != AppWidgetManager.INVALID_APPWIDGET_ID) setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         val store = Store.of(this)
         setContent {
-            EdgePage(store, size(id)) { edge ->
+            EdgePage(store, size(id), { on ->
+                store.move(on)
+                lifecycleScope.launch { TarnWidget.updateAll(applicationContext) }
+            }) { edge ->
                 store.choose(edge)
-                lifecycleScope.launch { TarnWidget().updateAll(applicationContext); finish() }
+                lifecycleScope.launch { TarnWidget.updateAll(applicationContext); finish() }
             }
         }
     }
@@ -88,14 +92,37 @@ class EdgeActivity : ComponentActivity() {
 }
 
 @Composable
-internal fun EdgePage(store: Store, size: DpSize, onChoose: (Edge) -> Unit) {
+internal fun EdgePage(store: Store, size: DpSize, onMove: (Boolean) -> Unit = store::move, onChoose: (Edge) -> Unit) {
     val context = LocalContext.current
     val shown by store.shown.collectAsState()
     val chosen by store.edge.collectAsState()
+    val moving by store.moving.collectAsState()
     val moment = remember(shown) { Moment.of(context, shown, null) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(vertical = 12.dp).selectableGroup(), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
-        for (edge in Edge.entries) Choice(moment, edge, edge == chosen, size) { onChoose(edge) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(vertical = 12.dp), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
+        if (Film.possible) {
+            val inks = remember(moment) { moment.day.still(moment.hour).palette }
+            Label(
+                stringResource(if (moving) R.string.moving_on else R.string.moving_off), inks, moving,
+                Modifier.toggleable(moving, role = Role.Switch, onValueChange = onMove).padding(vertical = 8.dp),
+            )
+            val trouble = remember(moving) { Trouble.last(context) }
+            if (moving && trouble != null) Label(stringResource(R.string.moving_refused, trouble), inks, false, Modifier.padding(horizontal = 16.dp))
+        }
+        Column(Modifier.selectableGroup(), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
+            for (edge in Edge.entries) Choice(moment, edge, edge == chosen, size) { onChoose(edge) }
+        }
     }
+}
+
+/** A line of text on a plate that reads on any wallpaper, light when it is [on]. */
+@Composable
+private fun Label(text: String, inks: Palette, on: Boolean, modifier: Modifier) {
+    val scale = LocalContext.current.resources.displayMetrics.density.roundToInt()
+    BasicText(
+        text,
+        modifier.clip(PixelCorners(4, scale)).background(Color(if (on) inks.light else inks.ink)).padding(horizontal = 18.dp, vertical = 8.dp),
+        TextStyle(Color(if (on) inks.ink else inks.light), 16.sp, fontFamily = Sans),
+    )
 }
 
 @Composable
@@ -109,8 +136,6 @@ private fun Choice(m: Moment, edge: Edge, chosen: Boolean, size: DpSize, onChoos
     val spot = remember(m, painter) { painter.clockSpot(m.day.degrees(m.hour), ClockViews.pen(), m.alarm) }
     val state = remember(m, painter) { painter.still(m.day, m.hour, m.caption, spot) }
     val picture = remember(m, painter) { Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { painter.draw(state, m.caption, Canvas(it), spot) }.asImageBitmap() }
-    val back = Color(if (chosen) state.palette.light else state.palette.ink)
-    val ink = Color(if (chosen) state.palette.ink else state.palette.light)
     Box(Modifier.selectable(chosen, role = Role.RadioButton, onClick = onChoose)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(size).clearAndSetSemantics {}) {
@@ -119,10 +144,9 @@ private fun Choice(m: Moment, edge: Edge, chosen: Boolean, size: DpSize, onChoos
                 // The same views as on the home screen.
                 AndroidView({ FrameLayout(it) }, Modifier.fillMaxSize()) { it.removeAllViews(); it.addView(ClockViews.build(context, painter, spot, state.palette, m.alarm).apply(context, it)) }
             }
-            BasicText(
+            Label(
                 stringResource(when (edge) { Edge.Line -> R.string.edge_line; Edge.Fade -> R.string.edge_fade; Edge.Plain -> R.string.edge_plain }),
-                Modifier.padding(top = 8.dp).clip(PixelCorners(4, painter.scale)).background(back).padding(horizontal = 18.dp, vertical = 8.dp),
-                TextStyle(ink, 16.sp, fontFamily = Sans),
+                state.palette, chosen, Modifier.padding(top = 8.dp),
             )
         }
         // Over the clock, which would open the clock app.

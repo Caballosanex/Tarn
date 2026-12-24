@@ -92,6 +92,16 @@ class Store private constructor(context: Context) {
         edges.value = edge
     }
 
+    private val moves = MutableStateFlow(prefs.getBoolean("moves", true))
+
+    /** Whether the lake on the widget may move. */
+    val moving: StateFlow<Boolean> get() = moves
+
+    fun move(on: Boolean) {
+        prefs.edit().putBoolean("moves", on).apply()
+        moves.value = on
+    }
+
     private inner class Switch(private val key: String, private val default: Boolean) {
         operator fun getValue(owner: Any?, property: Any?): Boolean = prefs.getBoolean(key, default)
         operator fun setValue(owner: Any?, property: Any?, on: Boolean) = prefs.edit().putBoolean(key, on).apply()

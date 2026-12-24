@@ -127,6 +127,9 @@ class CardRenderer(val width: Int, val height: Int, private val crew: Crew = Cre
     private val scene = SceneRenderer(width, height, if (low && aside < 0) aside / 5 else aside / 2, -layout.cut, crew)
     private val sheet = Sheet(width, height, scene.index)
 
+    /** How many seconds of [CardState.time] make a round, for a film that repeats. 0 lets time run on. */
+    var loop by scene::loop
+
     fun render(s: CardState, out: IntArray) {
         scene.labelWidth = s.labelWidth
         scene.labelFloor = s.labelFloor

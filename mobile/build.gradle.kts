@@ -11,8 +11,8 @@ android {
         applicationId = "dev.asanchezbl.tarn"
         minSdk = 31
         targetSdk = 37
-        versionCode = 13
-        versionName = "1.1.0"
+        versionCode = 16
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -57,7 +57,6 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.core.ktx)
-    implementation(libs.glance.appwidget)
     implementation(libs.work.runtime)
     implementation(libs.coroutines.android)
     implementation(libs.play.wearable)
@@ -68,4 +67,6 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.test.core)
     testImplementation(libs.coroutines.test)
+    // Only to check the document of the moving widget against.
+    testImplementation(libs.remote.creation)
 }

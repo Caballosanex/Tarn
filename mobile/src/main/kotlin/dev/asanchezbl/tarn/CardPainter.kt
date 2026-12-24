@@ -30,7 +30,7 @@ data class Caption(val city: String, val sky: String, val hour: String, val tick
 class CardPainter(
     context: Context, val width: Int, val height: Int, rows: Int = 256,
     /** How the card ends, and the radius of its corners in real pixels. */
-    edge: Edge = Edge.Plain, corner: Float = 0f,
+    edge: Edge = Edge.Plain, val corner: Float = 0f,
 ) {
     private val lowScale = CardLayout.lowScaleFor(width, height, context.resources.displayMetrics.density.roundToInt())
     private val low = lowScale > 0
@@ -38,14 +38,14 @@ class CardPainter(
 
     /** Lettering on a low card, compared to the full one. It keeps its real size when the art is a step smaller. */
     private val type = if (low) (context.resources.displayMetrics.density * 1.3f / scale).coerceIn(1f, 1.22f) else 1f
-    private val artW = (width + scale - 1) / scale
-    private val artH = (height + scale - 1) / scale
+    val artW = (width + scale - 1) / scale
+    val artH = (height + scale - 1) / scale
     private val renderer = CardRenderer(artW, artH, Hands, low)
     val layout: CardLayout get() = renderer.layout
 
     // Anything that does not divide evenly is cropped from the sides and the sky.
-    private val left = -((artW * scale - width) / 2)
-    private val top = height - artH * scale
+    val left = -((artW * scale - width) / 2)
+    val top = height - artH * scale
 
     // A pixel that is only partly in view would spoil the outline.
     private val rim = Rim(edge, corner / scale, if (left < 0) 1 else 0, if (top < 0) 1 else 0, (width - left) / scale, (height - top) / scale)
@@ -123,9 +123,15 @@ class CardPainter(
         return day.still(hour, widest.coerceIn(24, 150), spot.drop, spot.floor)
     }
 
+    /** The painted part, [artW] by [artH] colours. In a film [loop] is how many seconds it takes until it starts over. */
+    fun paint(state: CardState, out: IntArray, loop: Float = 0f) {
+        renderer.loop = loop
+        renderer.render(state, out)
+        rim.cut(out, artW, artH)
+    }
+
     fun draw(state: CardState, caption: Caption, canvas: Canvas, spot: ClockSpot? = null) {
-        renderer.render(state, pixels)
-        rim.cut(pixels, artW, artH)
+        paint(state, pixels)
         art.setPixels(pixels, 0, artW, 0, 0, artW, artH)
         canvas.save()
         canvas.translate(left.toFloat(), top.toFloat())
@@ -142,7 +148,8 @@ class CardPainter(
 
     private fun oneLine(c: Caption) = "${c.city} \u00b7 ${c.sky}"
 
-    private fun letters(s: CardState, c: Caption, canvas: Canvas, spot: ClockSpot?) {
+    /** The smooth lettering that goes on top. */
+    fun letters(s: CardState, c: Caption, canvas: Canvas, spot: ClockSpot?) {
         val room = if (s.temperature.isNaN()) artW - 2f * layout.margin else roomBesides(digits(s.temperature.toInt()))
         val x0 = layout.margin - 0.3f
         pen.color = s.palette.light
